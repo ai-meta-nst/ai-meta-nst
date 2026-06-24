@@ -1,0 +1,57 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Preview</title>
+<script>
+  window.google = { script: { run: {
+    withSuccessHandler(fn) { this.ok = fn; return this; },
+    withFailureHandler(fn) { this.fail = fn; return this; },
+    getSiteData() {
+      this.ok({
+        settings: {
+          siteName: 'AI & Metaverse Innovation Center',
+          thaiName: 'ศูนย์นวัตกรรมปัญญาประดิษฐ์',
+          schoolName: 'โรงเรียนสาธิตเทศบาลวัดเพชรจริก เทศบาลนครนครศรีธรรมราช',
+          heroSubtitle: 'พื้นที่เรียนรู้ปัญญาประดิษฐ์ หุ่นยนต์ และโลกเสมือนจริงสำหรับนักเรียน ครู และชุมชน',
+          facebookUrl: 'https://web.facebook.com/profile.php?id=61580339900120'
+        },
+        contacts: { address: 'โรงเรียนสาธิตเทศบาลวัดเพชรจริก เทศบาลนครนครศรีธรรมราช', phone: '075-356-999 ต่อ 1234', email: 'ai.center@nakhoncity.go.th' },
+        news: [
+          { title: 'เปิดอบรมหลักสูตร AI for Students รุ่นที่ 5', summary: 'รับสมัครนักเรียนที่สนใจ AI พื้นฐานและการเขียนโปรแกรม', date: '2026-06-20' },
+          { title: 'นักเรียนคว้ารางวัลระดับประเทศ', summary: 'ทีมโครงงาน AI ของศูนย์ได้รับรางวัลจากเวทีนวัตกรรมเยาวชน', date: '2026-06-18' },
+          { title: 'กิจกรรม Workshop Metaverse', summary: 'ทดลองสร้างโลกเสมือนด้วย VR/AR สำหรับนักเรียนมัธยม', date: '2026-06-15' }
+        ],
+        courses: [
+          { title: 'AI for Students', level: 'มัธยมต้น - ปลาย', hours: '12 ชั่วโมง', startDate: '2026-07-05', summary: 'พื้นฐานปัญญาประดิษฐ์และการเขียนโปรแกรม', status: 'เปิดรับสมัคร' },
+          { title: 'Robotics & IoT', level: 'มัธยมต้น - ปลาย', hours: '18 ชั่วโมง', startDate: '2026-07-12', summary: 'หุ่นยนต์และระบบสมองกลเชื่อมต่ออัจฉริยะ', status: 'เปิดรับสมัคร' },
+          { title: 'Metaverse Creator', level: 'มัธยมปลาย', hours: '15 ชั่วโมง', startDate: '2026-07-19', summary: 'สร้างโลกเสมือนจริงด้วยเครื่องมือ 3D/VR', status: 'เปิดรับสมัคร' },
+          { title: 'AI for Teachers', level: 'ครูและบุคลากร', hours: '6 ชั่วโมง', startDate: '2026-07-26', summary: 'ประยุกต์ใช้ AI เพื่อการจัดการเรียนรู้', status: 'เปิดรับสมัคร' }
+        ],
+        projects: [
+          { title: 'AI Pose Analysis', student: 'ทีมนักเรียน ม.4', summary: 'ระบบวิเคราะห์ท่าทางด้วยคอมพิวเตอร์วิทัศน์', category: 'AI' },
+          { title: 'Smart Farm IoT', student: 'ชมรมหุ่นยนต์', summary: 'แปลงเกษตรอัจฉริยะควบคุมผ่านเซนเซอร์', category: 'IoT' },
+          { title: 'VR Environment', student: 'ทีม Metaverse', summary: 'ห้องเรียนเสมือนจริงสำหรับการเรียนรู้แบบมีส่วนร่วม', category: 'VR' }
+        ],
+        gallery: [
+          { title: 'กิจกรรมห้องเรียน AI', caption: 'ภาพบรรยากาศการเรียนรู้ในศูนย์' },
+          { title: 'นิทรรศการนวัตกรรม', caption: 'ผลงานนักเรียนและกิจกรรมเผยแพร่' }
+        ],
+        staff: []
+      });
+    },
+    loginAdmin() { this.ok({ token: 'preview' }); },
+    getAdminData() {
+      this.ok({
+        settings: [{ key: 'siteName', value: 'AI & Metaverse Innovation Center' }],
+        contacts: [{ key: 'phone', value: '075-356-999 ต่อ 1234' }],
+        news: [], courses: [], projects: [], gallery: [], staff: []
+      });
+    }
+  }}};
+</script>
+<script>
+  fetch('Index.html').then(r => r.text()).then(html => {
+    document.open();
+    document.write(html.replace("'<?= initialPage ?>'", "'home'"));
+    document.close();
+  });
+</script>
